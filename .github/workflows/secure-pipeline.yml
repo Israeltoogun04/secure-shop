@@ -1,0 +1,29 @@
+name: Secure CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  code-security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks - Secrets Scan
+        uses: gitleaks/gitleaks-action@v2
+
+      - name: Semgrep - SAST Scan
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: auto
+
+      - name: NPM Audit - Dependency Scan
+        run: |
+          cd app
+          npm audit --audit-level=high
