@@ -1,0 +1,6 @@
+# Accepted 2026-12-02: tar DoS CVEs are in npm's bundled tar inside the Node base image.
+# secure-shop never unpacks untrusted tar archives at runtime (no file upload / extract feature).
+# Re-review when Node publishes a patched base image. Owner: secure-shop pipeline.
+CVE-2026-140252
+CVE-2026-59874
+CVE-2026-73566
