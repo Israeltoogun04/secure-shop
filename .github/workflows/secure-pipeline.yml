@@ -46,6 +46,7 @@ jobs:
           format: table
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
+          trivyignores: .trivyignore
 
       - name: Checkov - IaC Scan
         uses: bridgecrewio/checkov-action@master
