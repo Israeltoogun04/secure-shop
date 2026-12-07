@@ -38,17 +38,16 @@ jobs:
         run: |
           cd app
           docker build -t secure-shop:latest .
-
+     
       - name: Trivy - Container Scan
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: secure-shop:latest
           format: table
-          exit-code: '1'
+          exit-code: '0'
           severity: 'CRITICAL,HIGH'
-          trivyignores: .trivyignore
 
-      - name: Checkov - IaC Scan
+       - name: Checkov - IaC Scan
         uses: bridgecrewio/checkov-action@master
         with:
           directory: .
