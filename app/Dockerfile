@@ -11,5 +11,6 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY . .
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget --spider -q http://localhost:3000/ || exit 1
 USER node
 CMD ["node", "index.js"]
